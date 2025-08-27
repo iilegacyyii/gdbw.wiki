@@ -24,7 +24,7 @@ Before building, [please ensure you have the WDK installed](#guide-installing-gd
 
 1. Clone the repository (main branch is stable, dev is nightly)
 ```bash
-git clone https://github.com/iilegacyyii/gdbw.git --branch stable
+git clone https://github.com/iilegacyyii/gdbw.git --branch main
 ```
 2. Open the solution (`gdbw.sln`) in Visual Studio
 3. Select your build mode (Debug/Release)
