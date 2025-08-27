@@ -1,12 +1,10 @@
 # Guide: Writing gdbw plugins
 
-
-
 This guide is split into a few key sections:
 - [Commands vs Libraries](#commands-vs-libraries)
 - [VSCode Setup](#vscode-setup)
 - [Your First Plugin](#your-first-plugin)
-- [Your First Library]() TODO
+- [Your First Library](#your-first-library)
 
 ## Commands Vs Libraries
 
@@ -123,5 +121,119 @@ Done! That's your first plugin :)
 <img width="375" height="42" alt="image" src="https://github.com/user-attachments/assets/bb48aea1-42a2-4cfc-afc4-9d1e55354f0a" />
 
 
+## Your First Library
 
+> [!NOTE]
+> If you haven't already, give the [Your First Plugin](#your-first-plugin) section a read, as we will build on this knowledge here.
 
+In gdbw, a library plugin is _similar_ to a command plugin in that it requires the `plugin_name_here` table. However, a library does not require `help`, `alias`, or even an entrypoint as it's designed to be called by other plugins (such as commands). These are useful for defining (and grouping) various helper functions you may want to use commonly in plugins e.g. `memory:read`, `memory:readqword`, `memory:readstring` etc.
+
+For this example we will write a small library `memory`, which will contain a few helper function to be used in other plugins.
+
+Like before, create a file `memory.lua` in `plugins/memory.lua`, and insert the following boilerplate:  
+```lua
+memory = {
+    iscommand=false;
+}
+```
+
+As you can see, this is much simpler than a command due to a library just being a table in global scope, as such they are much more flexible. We can get straight to writing functions!
+
+Here is the full source including a read function:  
+```lua
+memory = {
+    iscommand=false;
+}
+
+---Read from target memory. Returns nil on failure
+---@param address integer
+---@param size integer
+---@return string|nil
+function memory:read(address, size)
+    local success
+    local data
+    success, data = pcall(function(a, s) return ReadMemory(a, s) end, address, size)
+    if success == false then return nil end
+    return data
+end
+```
+
+There are a few things to take note of here, namely the comments before the function, and the `pcall` call. This isn't something gdbw specific but is definitely worth explaining for best practice.
+
+**Type hints**  
+The comments with triple-hyphens (`---`) before or during a function are type hints. Somewhat similar to what you'd see in python; they're intended to assist developers and will auto-populate into intellisense pop-ups.
+
+Some examples are below:
+
+<details>
+
+<summary>Type hinting a function</summary>
+
+Imagine you have this function (using python syntax for example):  
+```python
+def get_register(reg_name: str, ctx: Context64|Context32) -> integer:
+    """Returns the value of a register given a context"""
+    ...
+```
+
+In lua, this would look as follows:  
+```lua
+---Returns the value of a register given a name and context
+---@param reg_name string
+---@param ctx Context64|Context32
+---@return integer
+function get_register(reg_name, ctx) end
+```
+
+</details>
+
+<details>
+
+<summary>Type hinting a structure</summary>
+
+Imagine you have this structure (using python syntax for example):  
+```python
+Symbol = {
+    "name": str,
+    "address": int,
+    "offset": int,
+    "modbase": int
+}
+```
+
+In lua, this would look as follows:  
+```lua
+---Stores data describing a Symbol
+---@class Symbol
+---@field name string
+---@field address integer
+---@field offset integer
+---@field modbase integer
+```
+
+</details>
+
+For more examples, check out `plugins/shared/Types.lua`, this file contains type hints for gdbw's lua bindings.
+
+**Calling functions that may fail**
+
+The code of interest here is this:  
+```lua
+success, data = pcall(function(a, s) return ReadMemory(a, s) end, address, size)
+if success == false then return nil end
+```
+
+When working with functions that may return errors, such as reading memory at a user-provided address, calls should be wrapped in a call to `pcall`. This allows us to check the success of the call, and then handle the error appropriately.
+
+In this case, `success` will be `true` if there were no errors, and only in that case do we return `data`, otherwise we return `nil` to indicate that there was an error during execution.
+
+To use this in another plugin, you can simply call it like so:  
+```lua
+data = memory:read(address)
+if data == nil then
+    -- error :(
+end
+-- do stuff with data
+```
+
+That's all there is to it!
