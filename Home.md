@@ -7,7 +7,7 @@ Inside, you'll find an API reference and step-by-step guides to help get you sta
 ## Getting Started
 
 - [Installing gdbw](https://github.com/iilegacyyii/gdbw/wiki/Guide:-Installing-gdbw)
-- [Writing gdbw plugins]()
+- [Writing gdbw plugins](https://github.com/iilegacyyii/gdbw/wiki/Guide:-Writing-gdbw-plugins)
 - [Writing gdbw bindings]()
 
 ## Lua Bindings Documentation
