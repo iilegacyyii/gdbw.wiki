@@ -1,0 +1,38 @@
+# Guide: Installing gdbw
+
+> [!IMPORTANT]
+> Before building or installing gdbw, ensure you have installed the Windows Debugging Tools on your system. You may run into strange unexpected behaviours otherwise. (The dll's shipped with windows OOTB are outdated)
+
+The installer is at **Step 3** of this guide: https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk
+
+This guide is in two parts:
+- [Install from Release](#installing-gdbw-from-release-build)
+- [Build from source](#building-gdbw-from-source)
+
+## Installing gdbw from Release Build
+
+1. Download the latest release from https://github.com/iilegacyyii/gdbw/releases
+2. Extract all files into a directory of your choice (e.g. `C:\Tools\gdbw`)
+3. (optional) Add the directory you installed gdbw to into your PATH environment variable
+
+Try it out with `gdbw.exe -f cmd.exe`, you should see something like this:
+<img width="992" height="825" alt="image" src="https://github.com/user-attachments/assets/94c0569c-5162-4ad3-a68a-059ab5e73a25" />
+
+## Building gdbw from Source
+
+Before building, [please ensure you have the WDK installed](#guide-installing-gdbw)
+
+1. Clone the repository (main branch is stable, dev is nightly)
+```bash
+git clone https://github.com/iilegacyyii/gdbw.git --branch stable
+```
+2. Open the solution (`gdbw.sln`) in Visual Studio
+3. Select your build mode (Debug/Release)
+4. Press build (CTRL+B)
+
+> [!NOTE]
+> There is a post-build event which will copy the built executable into the repository root, ensure you test *that* one, NOT the executable in `x64/<BuildType>/`
+
+That's all! You should be good to go with your own debug/release build :)
+
+Feel free to follow any of the steps in [Installing from Release Build](#installing-gdbw-from-release-build)
