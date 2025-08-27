@@ -1,1 +1,18 @@
-Welcome to the gdbw wiki!
+# gdbw
+
+Welcome to the **gdbw wiki** - the official reference for working with gdbw.
+
+Inside, you'll find an API reference and step-by-step guides to help get you started.
+
+## Getting Started
+
+- [Installing gdbw]()
+- [Writing gdbw plugins]()
+- [Writing gdbw bindings]()
+
+## Lua Bindings Documentation
+
+> [!IMPORTANT]
+> This documentation will always reflect the latest stable release of gdbw, we will **NOT** be providing support for other versions
+
+[Documentation for all supported bindings can be found here]()
