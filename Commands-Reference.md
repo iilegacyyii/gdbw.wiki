@@ -12,7 +12,7 @@ breakpoint, bp
 
 **usage**
 ```bash
-breakpoint -> usage: breakpoint <address>
+breakpoint <address>
 ```
 
 **examples**
@@ -33,7 +33,7 @@ breakpointenable, enable
 
 **usage**
 ```bash
-breakpointenable -> usage: breakpointenable <id>
+breakpointenable <id>
 ```
 
 **examples**
@@ -51,7 +51,7 @@ breakpointdisable
 
 **usage**
 ```bash
-breakpointdisable -> usage: breakpointdisable <id>
+breakpointdisable <id>
 ```
 ## clear
 Clear the terminal
