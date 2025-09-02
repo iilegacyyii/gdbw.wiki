@@ -128,7 +128,11 @@ disassemble main
 disas rip+0x40
 ```
 ## examine
-Examine pointer-size sections of data in memory at a given address. `count` defaults to 1.
+Examine data in memory at a given address. 
+
+- `count` defaults to 1, 
+- `format` defaults to pointer-size (aka `qword`/`dword`).
+  - can be one of `word`/`dword`/`qword`/`cstring` (wide character strings not yet supported, output will look strange)
 
 **alias**
 ```text
@@ -137,13 +141,15 @@ examine, x
 
 **usage**
 ```text
-examine [address] [-c count]
+examine [address] [-c count] [-f format]
 ```
 
 **examples**
 ```text
 examine $peb
 x rsp+0x20 --count 10
+x ntdll --format cstring
+x 0x7ffe0000 -f qword -c 16
 ```
 ## help
 Displays help for all or a given command.
