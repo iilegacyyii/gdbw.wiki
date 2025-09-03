@@ -6,9 +6,16 @@ Inside, you'll find an API reference and step-by-step guides to help get you sta
 
 ## Getting Started
 
+**Installation**
 - [Installing gdbw](https://github.com/iilegacyyii/gdbw/wiki/Guide:-Installing-gdbw)
+
+**Remote Debugging**
+- [Remote Debugging (User Mode)](https://github.com/iilegacyyii/gdbw/wiki/Guide:-Remote-Debugging-(User-Mode))
+
+**Customising gdbw**
 - [Writing gdbw plugins](https://github.com/iilegacyyii/gdbw/wiki/Guide:-Writing-gdbw-plugins)
 - [Writing gdbw bindings]()
+
 
 ## Lua Bindings Documentation
 
