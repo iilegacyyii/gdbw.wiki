@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > Before building or installing gdbw, ensure you have installed the Windows Debugging Tools on your system. You may run into strange unexpected behaviours otherwise. (The dll's shipped with windows OOTB are outdated)
 >
-> The installer is at **Step 3** of this guide: https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk
+> The installer is at **Step 2** of this guide: https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk
 
 
 
