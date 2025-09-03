@@ -19,7 +19,7 @@ This guide is in two parts:
 3. (optional) Add gdbw as an alias in your powershell profile (e.g. `Set-Alias -Name gdbw -Value C:\Tools\gdbw\gdbw.exe`)
 
 Try it out with `gdbw.exe -c cmd.exe`, you should see something like this:
-<img width="992" height="825" alt="image" src="https://github.com/user-attachments/assets/94c0569c-5162-4ad3-a68a-059ab5e73a25" />
+<img width="1051" height="873" alt="image" src="https://github.com/user-attachments/assets/4fac7e75-4b3c-4b85-88b4-83008245e597" />
 
 ## Building gdbw from Source
 
