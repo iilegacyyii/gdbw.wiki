@@ -15,7 +15,7 @@ This guide is in two parts:
 
 1. Download the latest release from https://github.com/iilegacyyii/gdbw/releases
 2. Extract all files into a directory of your choice (e.g. `C:\Tools\gdbw`)
-3. Run `install.ps1`, this copies required Windows SDK dlls to the installation directory.
+3. Run `setup.ps1`, this copies required Windows SDK dlls to the installation directory.
 3. (optional) Add gdbw as an alias in your powershell profile (e.g. `Set-Alias -Name gdbw -Value C:\Tools\gdbw\gdbw.exe`)
 
 Try it out with `gdbw.exe -c cmd.exe`, you should see something like this:
