@@ -205,6 +205,26 @@ prompt
 ```bash
 prompt
 ```
+
+## search
+Search for a pattern of bytes given a `search base` and `pattern`.
+
+**alias**
+```text
+search, locate
+```
+
+**usage**
+```text
+search <searchbase> <pattern>
+```
+
+**examples**
+```text
+search cmd.exe MZ
+locate 0xf840020000 AAABBBCCC
+```
+
 ## stepinto
 Step into the next instruction.
 
